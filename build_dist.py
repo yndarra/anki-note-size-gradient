@@ -60,7 +60,7 @@ class DistributionBuilder:
         self.__copy_file_to_build("README.md", dest_subdir)
         self.__copy_file_to_build("CHANGELOG.md", dest_subdir)
         version: str = self._read_version()
-        output_zip: Path = Path(self.build_dir, f'note-size-{version}')
+        output_zip: Path = Path(self.build_dir, f'note_size_gradient-{version}')
         actual_output_zip: Path = Path(shutil.make_archive(str(output_zip), 'zip', dest_subdir))
         renamed_output_zip: Path = Path(actual_output_zip.parent, f"{actual_output_zip.stem}.ankiaddon")
         os.rename(actual_output_zip, renamed_output_zip)
@@ -76,8 +76,8 @@ class DistributionBuilder:
         from git import TagReference, Repo, Commit
         repo: Repo = Repo(".", search_parent_directories=True)
         version: str = f"v{DistributionBuilder._read_version()}"
-        tag: TagReference = repo.tag(version)
-        commit: Commit = tag.commit if tag in repo.tags else repo.head.commit
+        # The upstream history has its own v1.0.0… tags, so the fork always uses HEAD for "mod".
+        commit: Commit = repo.head.commit
         commit_epoch_sec: int = int(commit.committed_datetime.timestamp())
         draft: dict[str, Any] = {
             "name": f"Note Size Gradient {version}",
