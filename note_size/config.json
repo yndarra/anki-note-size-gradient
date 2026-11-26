@@ -22,21 +22,42 @@
     "Significant Digits": 2,
     "Color": {
       "Enabled": true,
+      "Gradient": true,
       "Levels v2": [
         {
+          "Max Size": "1 KB",
+          "Light Theme Color": "#D4D4D4",
+          "Dark Theme Color": "#4A4A4A"
+        },
+        {
+          "Max Size": "10 KB",
+          "Light Theme Color": "#D4D4D4",
+          "Dark Theme Color": "#4A4A4A"
+        },
+        {
+          "Max Size": "30 KB",
+          "Light Theme Color": "#90EE90",
+          "Dark Theme Color": "#15803D"
+        },
+        {
           "Max Size": "100 KB",
-          "Light Theme Color": "PaleGreen",
-          "Dark Theme Color": "DarkGreen"
+          "Light Theme Color": "#FFE45C",
+          "Dark Theme Color": "#A18800"
         },
         {
           "Max Size": "1 MB",
-          "Light Theme Color": "Orange",
-          "Dark Theme Color": "SaddleBrown"
+          "Light Theme Color": "#FFA500",
+          "Dark Theme Color": "#C2410C"
+        },
+        {
+          "Max Size": "10 MB",
+          "Light Theme Color": "#F44336",
+          "Dark Theme Color": "#B91C1C"
         },
         {
           "Max Size": null,
-          "Light Theme Color": "LightCoral",
-          "Dark Theme Color": "Maroon"
+          "Light Theme Color": "#B55DC4",
+          "Dark Theme Color": "#933CE3"
         }
       ]
     }

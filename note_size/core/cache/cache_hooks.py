@@ -73,7 +73,12 @@ class CacheHooks:
     def __media_sync_did_start_or_stop(self, running: bool) -> None:
         log.info(f"MediaSyncDidStartOrStop: running={running}")
         if not running:
-            note_ids: set[NoteId] = self.__updated_files_cache.get_notes_having_updated_files()
+            # A cache error must not show Anki's "Anki has encountered a problem" dialog.
+            try:
+                note_ids: set[NoteId] = self.__updated_files_cache.get_notes_having_updated_files()
+            except Exception:
+                log.exception("Refreshing notes having updated files failed")
+                return
             for note_id in note_ids:
                 self.__cache_manager.evict_note(note_id)
             log.debug(f"Refreshing notes having updated files finished: refreshed {len(note_ids)} notes")

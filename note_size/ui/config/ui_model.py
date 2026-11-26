@@ -9,4 +9,5 @@ class UiModel:
     log_level: str
     size_button_enabled: bool
     size_button_color_enabled: bool
+    size_button_color_gradient: bool
     size_button_color_levels: list[LevelDict]

@@ -17,20 +17,20 @@ from tests.data import Data, Colors
 
 def test_get_zero_size_label(editor_button_formatter: EditorButtonFormatter):
     label: EditorButtonLabel = editor_button_formatter.get_zero_size_label()
-    assert label == EditorButtonLabel("0 B", Colors.pale_green)
+    assert label == EditorButtonLabel("0 B", ColorName("#d4d4d4"))
 
 
 def test_get_add_mode_label(td: Data, editor_button_formatter: EditorButtonFormatter):
     note: Note = td.create_note_with_files()
     label: EditorButtonLabel = editor_button_formatter.get_add_mode_label(note)
-    assert label == EditorButtonLabel("143 B", Colors.pale_green)
+    assert label == EditorButtonLabel("143 B", ColorName("#d4d4d4"))
 
 
 def test_get_edit_mode_label(td: Data, editor_button_formatter: EditorButtonFormatter, bytes_note_size_cache: BytesNoteSizeCache):
     note: Note = td.create_note_with_files()
     label: EditorButtonLabel = editor_button_formatter.get_edit_mode_label(note.id)
     assert bytes_note_size_cache.calculate_note_size(note, SizeType.TOTAL, use_cache=False) == SizeBytes(143)
-    assert label == EditorButtonLabel("143 B", Colors.pale_green)
+    assert label == EditorButtonLabel("143 B", ColorName("#d4d4d4"))
 
 
 def test_get_edit_mode_label_no_cache(col: Collection, td: Data, editor_button_formatter: EditorButtonFormatter,
@@ -38,10 +38,10 @@ def test_get_edit_mode_label_no_cache(col: Collection, td: Data, editor_button_f
     note: Note = td.create_note_with_files()
     label: EditorButtonLabel = editor_button_formatter.get_edit_mode_label(note.id)
     assert bytes_note_size_cache.calculate_note_size(note, SizeType.TOTAL, use_cache=False) == SizeBytes(143)
-    assert label == EditorButtonLabel("143 B", Colors.pale_green)
+    assert label == EditorButtonLabel("143 B", ColorName("#d4d4d4"))
     Data.update_front_field(note, 'updated')
     assert bytes_note_size_cache.calculate_note_size(col.get_note(note.id), SizeType.TOTAL, use_cache=False) == SizeBytes(86)
-    assert editor_button_formatter.get_edit_mode_label(note.id) == EditorButtonLabel("86 B", Colors.pale_green)
+    assert editor_button_formatter.get_edit_mode_label(note.id) == EditorButtonLabel("86 B", ColorName("#d4d4d4"))
 
 
 def test_disabled_color(collection_holder: CollectionHolder, td: Data, bytes_size_cache: BytesSizeCache,
@@ -56,3 +56,15 @@ def test_disabled_color(collection_holder: CollectionHolder, td: Data, bytes_siz
     note: Note = td.create_note_with_files()
     assert editor_button_formatter.get_add_mode_label(note) == EditorButtonLabel("143 B", ColorName(""))
     assert editor_button_formatter.get_edit_mode_label(note.id) == EditorButtonLabel("143 B", ColorName(""))
+
+
+def test_gradient_off_uses_level_colors(collection_holder: CollectionHolder, td: Data, bytes_size_cache: BytesSizeCache,
+                                        level_parser: LevelParser, theme_manager: ThemeManager):
+    config: Config = td.read_config_updated({'Size Button': {'Color': {'Gradient': False}}})
+    media_cache: MediaCache = MediaCache(collection_holder, config)
+    bytes_note_size_cache: BytesNoteSizeCache = BytesNoteSizeCache(collection_holder, media_cache)
+    str_note_size_cache: StrNoteSizeCache = StrNoteSizeCache(bytes_note_size_cache, bytes_size_cache)
+    editor_button_formatter: EditorButtonFormatter = EditorButtonFormatter(
+        str_note_size_cache, bytes_note_size_cache, bytes_size_cache, level_parser, theme_manager, config)
+    note: Note = td.create_note_with_files()
+    assert editor_button_formatter.get_add_mode_label(note) == EditorButtonLabel("143 B", ColorName("#D4D4D4"))

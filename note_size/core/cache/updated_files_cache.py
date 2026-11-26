@@ -50,9 +50,12 @@ class UpdatedFilesCache(Cache):
             if self.is_initialized():
                 log.debug("Refreshing notes having updated files started")
                 updated_files: set[MediaFile] = self.__media_cache.get_updated_files()
+                # One scan over all notes for all unknown files (was: one full scan per file),
+                # and media files not used by any note no longer raise KeyError.
+                if any(f not in self.__file_note_ids_cache for f in updated_files):
+                    self.__rebuild_file_note_ids()
                 for updated_file in updated_files:
-                    note_ids: set[NoteId] = self.__note_ids_by_file(updated_file)
-                    updated_note_ids.update(note_ids)
+                    updated_note_ids.update(self.__file_note_ids_cache.get(updated_file, set()))
             else:
                 log.debug("Skip refreshing notes having updated files because ItemIdCache is not initialized")
             return updated_note_ids
@@ -63,17 +66,16 @@ class UpdatedFilesCache(Cache):
 
     def __note_ids_by_file(self, file: MediaFile, use_cache: bool = True) -> set[NoteId]:
         with self._lock:
-            if use_cache and file in self.__file_note_ids_cache:
-                return self.__file_note_ids_cache[file]
-            else:
-                for note_id in self.__collection_holder.col().db.list("select id from notes"):
-                    files: set[MediaFile] = self.__bytes_note_size_cache.get_note_files(note_id, use_cache)
-                    for note_file in files:
-                        if note_file in self.__file_note_ids_cache:
-                            self.__file_note_ids_cache[note_file].add(note_id)
-                        else:
-                            self.__file_note_ids_cache[note_file] = {note_id}
-            return self.__file_note_ids_cache[file]
+            if not (use_cache and file in self.__file_note_ids_cache):
+                self.__rebuild_file_note_ids(use_cache)
+            return self.__file_note_ids_cache.get(file, set())
+
+    def __rebuild_file_note_ids(self, use_cache: bool = True) -> None:
+        with self._lock:
+            for note_id in self.__collection_holder.col().db.list("select id from notes"):
+                files: set[MediaFile] = self.__bytes_note_size_cache.get_note_files(note_id, use_cache)
+                for note_file in files:
+                    self.__file_note_ids_cache.setdefault(note_file, set()).add(note_id)
 
     def __del__(self):
         log.debug(f"{self.__class__.__name__} was deleted")

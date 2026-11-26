@@ -2,12 +2,14 @@ import logging
 from logging import Logger
 
 from anki.notes import NoteId, Note
+from aqt.qt import QColor
 from aqt.theme import ThemeManager
 
 from .editor_button_label import EditorButtonLabel
 from ....core.cache.str_note_size_cache import StrNoteSizeCache
 from ....core.config.config import Config
 from ....core.config.level_parser import Level, LevelParser
+from ....core.config.color_gradient import Stop, gradient_color, to_hex
 from ....core.common.types import SizeStr, SizeBytes, SizeType, SignificantDigits, ColorName
 from ....core.cache.bytes_note_size_cache import BytesNoteSizeCache
 from ....core.cache.bytes_size_cache import BytesSizeCache
@@ -57,11 +59,23 @@ class EditorButtonFormatter:
     def __get_color(self, size: SizeBytes) -> ColorName:
         if self.__config.get_size_button_color_enabled():
             color_levels: list[Level] = self.__level_parser.parse_levels(self.__config.get_size_button_color_levels())
+            if self.__config.get_size_button_color_gradient():
+                return self.__get_gradient_color(size, color_levels)
             for level in color_levels:
                 if level.min_size_bytes <= size < level.max_size_bytes:
                     is_dark_color_theme: bool = self.__theme_manager.night_mode
                     return level.dark_theme_color if is_dark_color_theme else level.light_theme_color
         return ColorName("")
+
+    def __get_gradient_color(self, size: SizeBytes, levels: list[Level]) -> ColorName:
+        is_dark_color_theme: bool = self.__theme_manager.night_mode
+        stops: list[Stop] = []
+        for level in levels:
+            color: QColor = QColor(level.dark_theme_color if is_dark_color_theme else level.light_theme_color)
+            if color.isValid():
+                stops.append((level.min_size_bytes, (color.red(), color.green(), color.blue())))
+        rgb = gradient_color(size, sorted(stops, key=lambda stop: stop[0]))
+        return ColorName(to_hex(rgb)) if rgb else ColorName("")
 
     def __del__(self):
         log.debug(f"{self.__class__.__name__} was deleted")

@@ -1,7 +1,7 @@
 import logging
 from logging import Logger
 
-from aqt.qt import QVBoxLayout, QPushButton, Qt, QHBoxLayout, QDesktopServices
+from aqt.qt import QVBoxLayout, QPushButton, Qt, QHBoxLayout, QDesktopServices, QCheckBox
 from aqt.theme import ThemeManager
 
 from .color_table import ColorTable
@@ -26,6 +26,12 @@ class ColorLayout(QVBoxLayout):
         self.__color_enabled_checkbox: CheckboxWithInfo = CheckboxWithInfo(
             "Enable colors", url, desktop_services, settings)
         self.__color_enabled_checkbox.add_checkbox_listener(self.__on_color_enabled_checkbox_state_changed)
+        self.__gradient_checkbox: QCheckBox = QCheckBox("Smooth gradient between levels")
+        self.__gradient_checkbox.setToolTip(
+            "On: the color blends smoothly from one level to the next (each level's color is at its Min Size).\n"
+            "Off: one color per level (steps).")
+        # noinspection PyUnresolvedReferences
+        self.__gradient_checkbox.toggled.connect(self.__on_gradient_checkbox_toggled)
         # noinspection PyTypeChecker
         self.__color_table: ColorTable = ColorTable(model, level_parser, theme_manager)
         add_remove_level_layout: QHBoxLayout = QHBoxLayout()
@@ -51,6 +57,7 @@ class ColorLayout(QVBoxLayout):
         self.__group_box: GroupVBox = GroupVBox('Color levels')
         self.__group_box.set_alignment(Qt.AlignmentFlag.AlignTop)
         self.__group_box.add_layout(self.__color_enabled_checkbox)
+        self.__group_box.add_widget(self.__gradient_checkbox)
         self.__group_box.add_widget(self.__color_table)
         self.__group_box.add_layout(add_remove_level_layout)
         self.addWidget(self.__group_box)
@@ -63,10 +70,17 @@ class ColorLayout(QVBoxLayout):
         self.__color_enabled_checkbox.setEnabled(self.__model.size_button_enabled)
         table_enabled: bool = self.__model.size_button_enabled and self.__model.size_button_color_enabled
         self.__color_table.setEnabled(table_enabled)
+        self.__gradient_checkbox.blockSignals(True)
+        self.__gradient_checkbox.setChecked(self.__model.size_button_color_gradient)
+        self.__gradient_checkbox.blockSignals(False)
+        self.__gradient_checkbox.setEnabled(table_enabled)
         self.__group_box.setEnabled(self.__model.size_button_enabled)
         self.__add_button.setEnabled(table_enabled)
         self.__remove_button.setEnabled(table_enabled and len(self.__model.size_button_color_levels) > 1)
         self.__color_table.refresh_from_model()
+
+    def __on_gradient_checkbox_toggled(self, checked: bool) -> None:
+        self.__model.size_button_color_gradient = checked
 
     def __on_color_enabled_checkbox_state_changed(self, _: int) -> None:
         self.__model.size_button_color_enabled = self.__color_enabled_checkbox.is_checked()

@@ -36,9 +36,14 @@ def test_default_values(config_loader: ConfigLoader, module_dir: Path):
             'Significant Digits': 2,
             "Color": {
                 "Enabled": True,
-                "Levels v2": [{"Light Theme Color": "PaleGreen", "Dark Theme Color": "DarkGreen", "Max Size": "100 KB"},
-                              {"Light Theme Color": "Orange", "Dark Theme Color": "SaddleBrown", "Max Size": "1 MB"},
-                              {"Light Theme Color": "LightCoral", "Dark Theme Color": "Maroon", "Max Size": None}]}}}
+                "Gradient": True,
+                "Levels v2": [{"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "1 KB"},
+                              {"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "10 KB"},
+                              {"Light Theme Color": "#90EE90", "Dark Theme Color": "#15803D", "Max Size": "30 KB"},
+                              {"Light Theme Color": "#FFE45C", "Dark Theme Color": "#A18800", "Max Size": "100 KB"},
+                              {"Light Theme Color": "#FFA500", "Dark Theme Color": "#C2410C", "Max Size": "1 MB"},
+                              {"Light Theme Color": "#F44336", "Dark Theme Color": "#B91C1C", "Max Size": "10 MB"},
+                              {"Light Theme Color": "#B55DC4", "Dark Theme Color": "#933CE3", "Max Size": None}]}}}
 
 
 # Replace default values of all possible properties with actual values
@@ -57,9 +62,14 @@ def test_actual_values_all(config_loader: ConfigLoader, module_dir: Path):
             'Significant Digits': 2,
             "Color": {
                 "Enabled": True,
-                "Levels v2": [{"Light Theme Color": "PaleGreen", "Dark Theme Color": "DarkGreen", "Max Size": "100 KB"},
-                              {"Light Theme Color": "Orange", "Dark Theme Color": "SaddleBrown", "Max Size": "1 MB"},
-                              {"Light Theme Color": "LightCoral", "Dark Theme Color": "Maroon", "Max Size": None}]}}}
+                "Gradient": True,
+                "Levels v2": [{"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "1 KB"},
+                              {"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "10 KB"},
+                              {"Light Theme Color": "#90EE90", "Dark Theme Color": "#15803D", "Max Size": "30 KB"},
+                              {"Light Theme Color": "#FFE45C", "Dark Theme Color": "#A18800", "Max Size": "100 KB"},
+                              {"Light Theme Color": "#FFA500", "Dark Theme Color": "#C2410C", "Max Size": "1 MB"},
+                              {"Light Theme Color": "#F44336", "Dark Theme Color": "#B91C1C", "Max Size": "10 MB"},
+                              {"Light Theme Color": "#B55DC4", "Dark Theme Color": "#933CE3", "Max Size": None}]}}}
     __write_meta_json_config(meta_json_config, module_dir)
     config: Config = config_loader.load_config()
     assert config.get_as_dict() == meta_json_config
@@ -83,9 +93,14 @@ def test_actual_values_partial(module_dir: Path, config_loader: ConfigLoader):
             'Significant Digits': 2,
             "Color": {
                 "Enabled": True,
-                "Levels v2": [{"Light Theme Color": "PaleGreen", "Dark Theme Color": "DarkGreen", "Max Size": "100 KB"},
-                              {"Light Theme Color": "Orange", "Dark Theme Color": "SaddleBrown", "Max Size": "1 MB"},
-                              {"Light Theme Color": "LightCoral", "Dark Theme Color": "Maroon", "Max Size": None}]}}}
+                "Gradient": True,
+                "Levels v2": [{"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "1 KB"},
+                              {"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "10 KB"},
+                              {"Light Theme Color": "#90EE90", "Dark Theme Color": "#15803D", "Max Size": "30 KB"},
+                              {"Light Theme Color": "#FFE45C", "Dark Theme Color": "#A18800", "Max Size": "100 KB"},
+                              {"Light Theme Color": "#FFA500", "Dark Theme Color": "#C2410C", "Max Size": "1 MB"},
+                              {"Light Theme Color": "#F44336", "Dark Theme Color": "#B91C1C", "Max Size": "10 MB"},
+                              {"Light Theme Color": "#B55DC4", "Dark Theme Color": "#933CE3", "Max Size": None}]}}}
 
 
 # Remove Any properties which are not present in "config.json"
@@ -98,6 +113,7 @@ def test_delete_unused_properties(module_dir: Path, config_loader: ConfigLoader)
             "Color": {
                 'UNUSED LEVEL 3 STRING': 'Value 4',
                 "Enabled": True,
+                "Gradient": True,
                 "Levels v2": [
                     {"Light Theme Color": "PaleGreen", "Max Size": "100 KB", 'UNUSED LEVEL 4 LIST': 'Value 5'},
                     {"Light Theme Color": "Orange", "Max Size": "1 MB"},
@@ -120,6 +136,7 @@ def test_delete_unused_properties(module_dir: Path, config_loader: ConfigLoader)
             'Significant Digits': 1,
             "Color": {
                 "Enabled": True,
+                "Gradient": True,
                 "Levels v2": [
                     {"Light Theme Color": "PaleGreen", "Max Size": "100 KB", 'UNUSED LEVEL 4 LIST': 'Value 5'},
                     {"Light Theme Color": "Orange", "Max Size": "1 MB"},
@@ -138,6 +155,7 @@ def test_save_loaded_config(addon_manager: AddonManager, config_loader: ConfigLo
             'Significant Digits': 1,
             "Color": {
                 "Enabled": True,
+                "Gradient": True,
                 "Levels v2": [{"Light Theme Color": "PaleGreen", "Max Size": "100 KB"},
                               {"Light Theme Color": "Orange", "Max Size": "1 MB"},
                               {"Light Theme Color": "LightCoral", "Max Size": None}]}},
@@ -158,6 +176,7 @@ def test_save_loaded_config(addon_manager: AddonManager, config_loader: ConfigLo
             'Significant Digits': 1,
             "Color": {
                 "Enabled": True,
+                "Gradient": True,
                 "Levels v2": [{"Light Theme Color": "PaleGreen", "Max Size": "100 KB"},
                               {"Light Theme Color": "Orange", "Max Size": "1 MB"},
                               {"Light Theme Color": "LightCoral", "Max Size": None}]}},
@@ -177,6 +196,7 @@ def test_save_loaded_config(addon_manager: AddonManager, config_loader: ConfigLo
             'Significant Digits': 1,
             "Color": {
                 "Enabled": True,
+                "Gradient": True,
                 "Levels v2": [{"Light Theme Color": "PaleGreen", "Max Size": "100 KB"},
                               {"Light Theme Color": "Orange", "Max Size": "1 MB"},
                               {"Light Theme Color": "LightCoral", "Max Size": None}]}}}
@@ -195,6 +215,7 @@ def test_save_loaded_config(addon_manager: AddonManager, config_loader: ConfigLo
             'Significant Digits': 1,
             "Color": {
                 "Enabled": True,
+                "Gradient": True,
                 "Levels v2": [{"Light Theme Color": "PaleGreen", "Max Size": "100 KB"},
                               {"Light Theme Color": "Orange", "Max Size": "1 MB"},
                               {"Light Theme Color": "LightCoral", "Max Size": None}]}}}
@@ -216,9 +237,14 @@ def test_write_config(config_loader: ConfigLoader, module_dir: Path) -> None:
             'Significant Digits': 2,
             "Color": {
                 "Enabled": True,
-                "Levels v2": [{"Light Theme Color": "PaleGreen", "Dark Theme Color": "DarkGreen", "Max Size": "100 KB"},
-                              {"Light Theme Color": "Orange", "Dark Theme Color": "SaddleBrown", "Max Size": "1 MB"},
-                              {"Light Theme Color": "LightCoral", "Dark Theme Color": "Maroon", "Max Size": None}]}}}
+                "Gradient": True,
+                "Levels v2": [{"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "1 KB"},
+                              {"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "10 KB"},
+                              {"Light Theme Color": "#90EE90", "Dark Theme Color": "#15803D", "Max Size": "30 KB"},
+                              {"Light Theme Color": "#FFE45C", "Dark Theme Color": "#A18800", "Max Size": "100 KB"},
+                              {"Light Theme Color": "#FFA500", "Dark Theme Color": "#C2410C", "Max Size": "1 MB"},
+                              {"Light Theme Color": "#F44336", "Dark Theme Color": "#B91C1C", "Max Size": "10 MB"},
+                              {"Light Theme Color": "#B55DC4", "Dark Theme Color": "#933CE3", "Max Size": None}]}}}
     config.set_cache_warmup_enabled(False)
     config.set_deck_browser_show_collection_size(False)
     config.set_deck_browser_significant_digits(SignificantDigits(2))
@@ -247,6 +273,7 @@ def test_write_config(config_loader: ConfigLoader, module_dir: Path) -> None:
             'Significant Digits': 5,
             "Color": {
                 "Enabled": False,
+                "Gradient": True,
                 "Levels v2": [{"Light Theme Color": "Green", "Max Size": "50 KB"},
                               {"Light Theme Color": "Yellow", "Max Size": "2 MB"},
                               {"Light Theme Color": "Red", "Max Size": "100 GB"}]}}}

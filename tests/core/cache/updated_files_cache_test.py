@@ -2,7 +2,7 @@ from anki.notes import Note, NoteId
 
 from note_size.core.cache.media_cache import MediaCache
 from note_size.core.cache.updated_files_cache import UpdatedFilesCache
-from note_size.core.common.types import FileContent
+from note_size.core.common.types import FileContent, MediaFile
 from tests.data import Data, DefaultFields, MediaFiles, FileContents
 
 
@@ -95,3 +95,14 @@ def test_get_cache_size(updated_files_cache: UpdatedFilesCache, media_cache: Med
     td.write_file(MediaFiles.picture, "new content")
     updated_files_cache.get_notes_having_updated_files()
     assert updated_files_cache.get_cache_size() == 3
+
+
+def test_updated_file_not_used_by_any_note(updated_files_cache: UpdatedFilesCache, td: Data):
+    # An orphan media file (no note references it) used to raise KeyError after media sync.
+    updated_files_cache.set_initialized(True)
+    note1: Note = td.create_note_with_files()
+    td.write_file(MediaFile("orphan.png"), "orphan")
+    updated_files_cache.get_notes_having_updated_files()
+    td.write_file(MediaFile("orphan.png"), "orphan changed")
+    td.write_file(MediaFiles.picture, "new content")
+    assert updated_files_cache.get_notes_having_updated_files() == {note1.id}

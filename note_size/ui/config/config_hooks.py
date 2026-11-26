@@ -78,7 +78,7 @@ class ConfigHooks:
         info_menu.addAction(bug_tracker_page_action)
         info_menu.addAction(github_page_action)
 
-        root_menu: QMenu = QMenu("Note Size", mw)
+        root_menu: QMenu = QMenu("Note Size Gradient", mw)
         root_menu.addAction(configuration_action)
         root_menu.addMenu(info_menu)
         return root_menu

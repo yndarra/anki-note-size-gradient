@@ -80,13 +80,13 @@ class DistributionBuilder:
         commit: Commit = tag.commit if tag in repo.tags else repo.head.commit
         commit_epoch_sec: int = int(commit.committed_datetime.timestamp())
         draft: dict[str, Any] = {
-            "name": f"Note Size - sort notes by size {version}",
-            "package": "1188705668",
-            "author": "Alexey Yablokov",
+            "name": f"Note Size Gradient {version}",
+            "package": "note_size_gradient",
+            "author": "Alexey Yablokov (Note Size), yndarra (gradient fork)",
             "min_point_version": 240401,
-            "max_point_version": 250902,
+            "max_point_version": 260903,
             "human_version": version,
-            "homepage": "https://ankiweb.net/shared/info/1188705668",
+            "homepage": "https://github.com/yndarra/anki-note-size-gradient",
             "mod": commit_epoch_sec
         }
         path: Path = Path(dest_subdir, 'manifest.json')

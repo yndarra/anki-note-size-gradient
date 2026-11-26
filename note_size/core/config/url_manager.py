@@ -37,15 +37,15 @@ class UrlManager:
         UrlType.CONFIGURATION_EDITOR_SIZE_BUTTON_ENABLED: "docs/configuration.md#enabled",
         UrlType.CONFIGURATION_LOGGING_LEVEL: "docs/configuration.md#logging",
         UrlType.INFO_USER_MANUAL: "docs/user-manual.md",
-        UrlType.INFO_ADDON_PAGE: "https://ankiweb.net/shared/info/1188705668",
+        UrlType.INFO_ADDON_PAGE: "https://github.com/yndarra/anki-note-size-gradient",
         UrlType.INFO_FORUM: "https://forums.ankiweb.net/t/note-size-addon-support/46001",
-        UrlType.INFO_CHANGE_LOG: "https://github.com/Aleks-Ya/note-size-anki-addon/blob/main/CHANGELOG.md",
-        UrlType.INFO_BUG_TRACKER: "https://github.com/Aleks-Ya/note-size-anki-addon/issues",
-        UrlType.INFO_GITHUB: "https://github.com/Aleks-Ya/note-size-anki-addon",
+        UrlType.INFO_CHANGE_LOG: "https://github.com/yndarra/anki-note-size-gradient/blob/main/CHANGELOG.md",
+        UrlType.INFO_BUG_TRACKER: "https://github.com/yndarra/anki-note-size-gradient/issues",
+        UrlType.INFO_GITHUB: "https://github.com/yndarra/anki-note-size-gradient",
     }
 
     def __init__(self) -> None:
-        self.docs_base_url: str = "https://github.com/Aleks-Ya/note-size-anki-addon/blob/main/"
+        self.docs_base_url: str = "https://github.com/yndarra/anki-note-size-gradient/blob/main/"
         log.debug(f"{self.__class__.__name__} was instantiated")
 
     def get_url(self, url_type: UrlType) -> URL:

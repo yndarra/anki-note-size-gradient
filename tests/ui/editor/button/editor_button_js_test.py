@@ -14,7 +14,7 @@ def test_show_size_button_js_edit_mode(editor_button_js: EditorButtonJs, td: Dat
                 if (sizeButton) {
                     sizeButton.style.display = 'block';
                     sizeButton.textContent = '143 B';
-                    sizeButton.style.backgroundColor = 'PaleGreen';
+                    sizeButton.style.backgroundColor = '#d4d4d4';
                 }
             } catch (error) {
               error.stack
@@ -31,7 +31,7 @@ def test_show_size_button_js_add_mode(editor_button_js: EditorButtonJs, td: Data
                 if (sizeButton) {
                     sizeButton.style.display = 'block';
                     sizeButton.textContent = '143 B';
-                    sizeButton.style.backgroundColor = 'PaleGreen';
+                    sizeButton.style.backgroundColor = '#d4d4d4';
                 }
             } catch (error) {
               error.stack
@@ -46,7 +46,7 @@ def test_show_size_button_js_no_note(editor_button_js: EditorButtonJs, td: Data)
                 if (sizeButton) {
                     sizeButton.style.display = 'block';
                     sizeButton.textContent = '0 B';
-                    sizeButton.style.backgroundColor = 'PaleGreen';
+                    sizeButton.style.backgroundColor = '#d4d4d4';
                 }
             } catch (error) {
               error.stack

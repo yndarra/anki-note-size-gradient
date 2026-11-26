@@ -1,4 +1,12 @@
-# Changelog for "Note Size" Anki addon
+# Changelog for "Note Size Gradient" Anki addon (fork of "Note Size")
+
+## v1.0.0 (Note Size Gradient) - 2026-11-27
+1. __[FEATURE]__ Smooth gradient between color levels (log scale), switchable in the config
+2. __[FEATURE]__ Default palette from Deck Size Column (grey → green → yellow → orange → red → purple)
+3. __[BUG]__ KeyError after media sync when a media file is not used by any note; single pass over notes for unknown files
+4. __[MISC]__ Max supported Anki version 26.09
+
+# Changelog of the original "Note Size" addon
 
 ## [v2.12.0](https://github.com/Aleks-Ya/note-size-anki-addon/releases/tag/v2.12.0) - 2025-12-21
 1. __[FEATURE]__ Show the addon version in the Addon Configuration window

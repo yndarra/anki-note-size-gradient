@@ -29,9 +29,14 @@ def test_setters(td: Data):
             'Significant Digits': 2,
             "Color": {
                 "Enabled": True,
-                "Levels v2": [{"Light Theme Color": "PaleGreen", "Dark Theme Color": "DarkGreen", "Max Size": "100 KB"},
-                           {"Light Theme Color": "Orange", "Dark Theme Color": "SaddleBrown", "Max Size": "1 MB"},
-                           {"Light Theme Color": "LightCoral", "Dark Theme Color": "Maroon", "Max Size": None}]}}}
+                "Gradient": True,
+                "Levels v2": [{"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "1 KB"},
+                              {"Light Theme Color": "#D4D4D4", "Dark Theme Color": "#4A4A4A", "Max Size": "10 KB"},
+                              {"Light Theme Color": "#90EE90", "Dark Theme Color": "#15803D", "Max Size": "30 KB"},
+                              {"Light Theme Color": "#FFE45C", "Dark Theme Color": "#A18800", "Max Size": "100 KB"},
+                              {"Light Theme Color": "#FFA500", "Dark Theme Color": "#C2410C", "Max Size": "1 MB"},
+                              {"Light Theme Color": "#F44336", "Dark Theme Color": "#B91C1C", "Max Size": "10 MB"},
+                              {"Light Theme Color": "#B55DC4", "Dark Theme Color": "#933CE3", "Max Size": None}]}}}
 
     exp_color_levels: list[LevelDict] = [
         LevelDict({LevelParser.light_theme_color_key: Colors.green, "Max Size": "50 KB"}),
@@ -63,6 +68,7 @@ def test_setters(td: Data):
             'Significant Digits': 5,
             "Color": {
                 "Enabled": False,
+                "Gradient": True,
                 "Levels v2": exp_color_levels}}}
 
     assert config.get_cache_warmup_enabled() == False

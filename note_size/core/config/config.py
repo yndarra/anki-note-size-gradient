@@ -29,6 +29,7 @@ class Config:
     __key_2_profiler_enabled: str = 'Enabled'
     __key_3_size_button_color_enabled: str = 'Enabled'
     __key_3_size_button_levels: str = 'Levels v2'
+    __key_3_size_button_gradient: str = 'Gradient'
 
     def __init__(self, config: dict[str, Any]):
         self.__config: dict[str, Any] = config
@@ -125,6 +126,13 @@ class Config:
 
     def set_size_button_color_levels(self, color_levels: list[LevelDict]) -> None:
         self.__set(color_levels, self.__key_1_size_button, self.__key_2_color, self.__key_3_size_button_levels)
+
+    def get_size_button_color_gradient(self) -> bool:
+        return bool(self.__config[self.__key_1_size_button][self.__key_2_color].get(
+            self.__key_3_size_button_gradient, True))
+
+    def set_size_button_color_gradient(self, gradient: bool) -> None:
+        self.__set(gradient, self.__key_1_size_button, self.__key_2_color, self.__key_3_size_button_gradient)
 
     def get_profiler_enabled(self) -> bool:
         return self.__config[self.__key_1_profiler][self.__key_2_profiler_enabled]
